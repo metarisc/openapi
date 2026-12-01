@@ -1,4 +1,4 @@
-name: "Trigger SDK codegen"
+name: "Trigger SDK codegen & docs"
 
 on:
   push:
@@ -18,7 +18,8 @@ jobs:
           app_id: ${{ secrets.GH_APP_METARISC_OPENAPI_APP_ID }}
           private_key: ${{ secrets.GH_APP_METARISC_OPENAPI_PRIVATE_KEY }}
 
-      - uses: actions/github-script@v7
+      - name: Trigger SDK codegen
+        uses: actions/github-script@v7
         with:
           github-token: ${{ steps.gh-api-token.outputs.token }}
           script: |
@@ -26,5 +27,18 @@ jobs:
               owner: 'metarisc',
               repo: 'sdk-codegen',
               workflow_id: 'codegen.yml',
+              ref: 'main'
+            })
+
+      - name: Trigger docs rebuild
+        if: ${{ !cancelled() && steps.gh-api-token.outcome == 'success' }}
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ steps.gh-api-token.outputs.token }}
+          script: |
+            await github.rest.actions.createWorkflowDispatch({
+              owner: 'metarisc',
+              repo: 'docs.metarisc.fr',
+              workflow_id: 'upload-website.yml',
               ref: 'main'
             })
