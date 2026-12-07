@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  version: 1.0/main/01-12-2026.1
+  version: 1.0/main/07-12-2026.1
   title: Metarisc API
   description: API REST Metarisc. Consultez https://docs.metarisc.fr pour plus de détails.
   contact:
@@ -63042,7 +63042,7 @@ paths:
                   maxLength: 512
                   nullable: true
                 roles:
-                  description: Liste des rôles de l'utilisateur.
+                  description: Liste des rôles de l'utilisateur dans l'organisation active (en-tête Metarisc-Org-Id).
                   type: array
                   maxItems: 10
                   uniqueItems: true
@@ -63953,7 +63953,7 @@ paths:
                   maxLength: 512
                   nullable: true
                 roles:
-                  description: Liste des rôles de l'utilisateur.
+                  description: Liste des rôles de l'utilisateur dans l'organisation active (en-tête Metarisc-Org-Id).
                   type: array
                   maxItems: 10
                   uniqueItems: true
@@ -71104,7 +71104,7 @@ components:
           maxLength: 512
           nullable: true
         roles:
-          description: Liste des rôles de l'utilisateur.
+          description: Liste des rôles de l'utilisateur dans l'organisation active (en-tête Metarisc-Org-Id).
           type: array
           maxItems: 10
           uniqueItems: true
