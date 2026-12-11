@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  version: 1.0/main/07-12-2026.1
+  version: 1.0/feature/groupe-de-dossiers/11-12-2026.1
   title: Metarisc API
   description: API REST Metarisc. Consultez https://docs.metarisc.fr pour plus de détails.
   contact:
@@ -14114,6 +14114,13 @@ paths:
                           maxLength: 36
                           minLength: 36
                           nullable: true
+                        groupe_dossiers_id:
+                          description: Identifiant du groupe de dossiers auquel appartient le dossier.
+                          type: string
+                          format: uuid
+                          maxLength: 36
+                          minLength: 36
+                          nullable: true
                     - type: object
                       properties:
                         type:
@@ -14278,6 +14285,13 @@ paths:
                           maxLength: 36
                           minLength: 36
                           nullable: true
+                        groupe_dossiers_id:
+                          description: Identifiant du groupe de dossiers auquel appartient le dossier.
+                          type: string
+                          format: uuid
+                          maxLength: 36
+                          minLength: 36
+                          nullable: true
                     - type: object
                       properties:
                         type:
@@ -14292,7 +14306,7 @@ paths:
                       required:
                         - type
               additionalProperties: {}
-              maxProperties: 18
+              maxProperties: 20
               x-extension-metarisc-codegen-schema-src: '#/components/schemas/Dossier'
               x-extension-metarisc-codegen-context: update
       responses:
@@ -30320,6 +30334,13 @@ paths:
                           format: uuid
                           maxLength: 36
                           minLength: 36
+                        groupe_dossiers_id:
+                          description: Identifiant du groupe de dossiers auquel appartient le dossier.
+                          type: string
+                          format: uuid
+                          maxLength: 36
+                          minLength: 36
+                          nullable: true
                       required:
                         - objet
                     - type: object
@@ -30557,7 +30578,7 @@ paths:
                         required:
                           - type_passage_commission
               additionalProperties: {}
-              maxProperties: 22
+              maxProperties: 23
               x-extension-metarisc-codegen-schema-src: '#/components/schemas/DossierEnhanced'
               x-extension-metarisc-codegen-context: create
       responses:
@@ -31237,6 +31258,13 @@ paths:
                           format: uuid
                           maxLength: 36
                           minLength: 36
+                        groupe_dossiers_id:
+                          description: Identifiant du groupe de dossiers auquel appartient le dossier.
+                          type: string
+                          format: uuid
+                          maxLength: 36
+                          minLength: 36
+                          nullable: true
                       required:
                         - objet
                     - type: object
@@ -31367,6 +31395,13 @@ paths:
                           format: uuid
                           maxLength: 36
                           minLength: 36
+                        groupe_dossiers_id:
+                          description: Identifiant du groupe de dossiers auquel appartient le dossier.
+                          type: string
+                          format: uuid
+                          maxLength: 36
+                          minLength: 36
+                          nullable: true
                       required:
                         - objet
                     - type: object
@@ -31383,7 +31418,7 @@ paths:
                       required:
                         - type
               additionalProperties: {}
-              maxProperties: 16
+              maxProperties: 18
               x-extension-metarisc-codegen-schema-src: '#/components/schemas/Dossier'
               x-extension-metarisc-codegen-context: create
       responses:
@@ -33709,6 +33744,13 @@ paths:
                   minimum: 0
                   maximum: 14
                   nullable: true
+                groupe_dossiers_id:
+                  description: Identifiant du groupe de dossiers auquel appartient le dossier.
+                  type: string
+                  format: uuid
+                  maxLength: 36
+                  minLength: 36
+                  nullable: true
               additionalProperties: false
               x-extension-metarisc-codegen-schema-src: '#/components/schemas/ERP'
               x-extension-metarisc-codegen-context: update
@@ -35830,6 +35872,13 @@ paths:
                   format: double
                   minimum: 0
                   maximum: 14
+                  nullable: true
+                groupe_dossiers_id:
+                  description: Identifiant du groupe de dossiers auquel appartient le dossier.
+                  type: string
+                  format: uuid
+                  maxLength: 36
+                  minLength: 36
                   nullable: true
               additionalProperties: false
               x-extension-metarisc-codegen-schema-src: '#/components/schemas/ERP'
@@ -40310,6 +40359,844 @@ paths:
                 $ref: '#/components/schemas/Error'
       x-extension-metarisc-codegen-name: geoservices
       x-extension-metarisc-codegen-operation: delete-geoservice
+  /groupe_dossiers:
+    post:
+      tags:
+        - Groupes de Dossiers API
+      summary: Créer groupe de dossiers
+      description: Création d'un nouveau groupe de dossiers.
+      operationId: PostGroupeDossiers
+      security:
+        - IdMetariscFr:
+            - openid
+            - email
+            - profile
+      parameters:
+        - in: header
+          name: Metarisc-Org-Id
+          description: Identifiant de l'organisation Metarisc sur laquelle réaliser l'appel.
+          schema:
+            type: string
+            format: uuid
+            maxLength: 255
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              title: Groupe de Dossiers
+              description: Un groupe de dossiers permet de lier un ensemble de dossiers entre eux.
+              properties:
+                titre:
+                  description: Titre du groupe de dossiers.
+                  type: string
+                  maxLength: 256
+              required:
+                - titre
+              additionalProperties: false
+              x-extension-metarisc-codegen-schema-src: '#/components/schemas/GroupeDossiers'
+              x-extension-metarisc-codegen-context: create
+      responses:
+        '201':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GroupeDossiers'
+          headers:
+            RateLimit-Limit:
+              description: Header pour afficher la limite autorisée jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            RateLimit-Reset:
+              description: Header pour afficher le temps restant (en secondes) jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            RateLimit-Remaining:
+              description: Header pour afficher le nombre de requêtes disponibles jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            Access-Control-Allow-Origin:
+              schema:
+                type: string
+                enum:
+                  - '*'
+        '400':
+          description: Bad Request
+          headers:
+            RateLimit-Limit:
+              description: Header pour afficher la limite autorisée jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            RateLimit-Reset:
+              description: Header pour afficher le temps restant (en secondes) jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            RateLimit-Remaining:
+              description: Header pour afficher le nombre de requêtes disponibles jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            Access-Control-Allow-Origin:
+              description: Indique si la réponse peut être partagée avec la requête provenant d'une origine donnée.
+              schema:
+                type: string
+                enum:
+                  - '*'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthorized
+          headers:
+            RateLimit-Limit:
+              description: Header pour afficher la limite autorisée jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            RateLimit-Reset:
+              description: Header pour afficher le temps restant (en secondes) jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            RateLimit-Remaining:
+              description: Header pour afficher le nombre de requêtes disponibles jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            Access-Control-Allow-Origin:
+              description: Indique si la réponse peut être partagée avec la requête provenant d'une origine donnée.
+              schema:
+                type: string
+                enum:
+                  - '*'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Too Many Requests
+          headers:
+            Retry-After:
+              description: Indique combien de temps le client doit attendre avant de faire une nouvelle requête.
+              schema:
+                type: string
+                maxLength: 256
+            RateLimit-Limit:
+              description: Header pour afficher la limite autorisée jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            RateLimit-Reset:
+              description: Header pour afficher le temps restant (en secondes) jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            RateLimit-Remaining:
+              description: Header pour afficher le nombre de requêtes disponibles jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            Access-Control-Allow-Origin:
+              description: Indique si la réponse peut être partagée avec la requête provenant d'une origine donnée.
+              schema:
+                type: string
+                enum:
+                  - '*'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Bad Request
+          headers:
+            RateLimit-Limit:
+              description: Header pour afficher la limite autorisée jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            RateLimit-Reset:
+              description: Header pour afficher le temps restant (en secondes) jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            RateLimit-Remaining:
+              description: Header pour afficher le nombre de requêtes disponibles jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            Access-Control-Allow-Origin:
+              description: Indique si la réponse peut être partagée avec la requête provenant d'une origine donnée.
+              schema:
+                type: string
+                enum:
+                  - '*'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      x-extension-metarisc-codegen-name: groupe_dossiers
+      x-extension-metarisc-codegen-operation: post
+      x-extension-metarisc-codegen-visibility: public
+  /groupe_dossiers/{groupe_dossiers_id}:
+    delete:
+      tags:
+        - Groupes de Dossiers API
+      summary: Suppression d'un groupe de dossiers
+      description: Suppression d'un groupe de dossiers (cette opération n'impacte pas les dossiers liés).
+      operationId: DeleteGroupeDossiersGroupeDossiers
+      security:
+        - IdMetariscFr:
+            - openid
+            - email
+            - profile
+      parameters:
+        - name: groupe_dossiers_id
+          in: path
+          required: true
+          description: Groupe Dossiers Id
+          schema:
+            type: string
+            maxLength: 255
+        - in: header
+          name: Metarisc-Org-Id
+          description: Identifiant de l'organisation Metarisc sur laquelle réaliser l'appel.
+          schema:
+            type: string
+            format: uuid
+            maxLength: 255
+      responses:
+        '204':
+          description: No Content
+          headers:
+            RateLimit-Limit:
+              description: Header pour afficher la limite autorisée jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            RateLimit-Reset:
+              description: Header pour afficher le temps restant (en secondes) jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            RateLimit-Remaining:
+              description: Header pour afficher le nombre de requêtes disponibles jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            Access-Control-Allow-Origin:
+              schema:
+                type: string
+                enum:
+                  - '*'
+        '400':
+          description: Bad Request
+          headers:
+            RateLimit-Limit:
+              description: Header pour afficher la limite autorisée jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            RateLimit-Reset:
+              description: Header pour afficher le temps restant (en secondes) jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            RateLimit-Remaining:
+              description: Header pour afficher le nombre de requêtes disponibles jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            Access-Control-Allow-Origin:
+              description: Indique si la réponse peut être partagée avec la requête provenant d'une origine donnée.
+              schema:
+                type: string
+                enum:
+                  - '*'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthorized
+          headers:
+            RateLimit-Limit:
+              description: Header pour afficher la limite autorisée jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            RateLimit-Reset:
+              description: Header pour afficher le temps restant (en secondes) jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            RateLimit-Remaining:
+              description: Header pour afficher le nombre de requêtes disponibles jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            Access-Control-Allow-Origin:
+              description: Indique si la réponse peut être partagée avec la requête provenant d'une origine donnée.
+              schema:
+                type: string
+                enum:
+                  - '*'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Too Many Requests
+          headers:
+            Retry-After:
+              description: Indique combien de temps le client doit attendre avant de faire une nouvelle requête.
+              schema:
+                type: string
+                maxLength: 256
+            RateLimit-Limit:
+              description: Header pour afficher la limite autorisée jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            RateLimit-Reset:
+              description: Header pour afficher le temps restant (en secondes) jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            RateLimit-Remaining:
+              description: Header pour afficher le nombre de requêtes disponibles jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            Access-Control-Allow-Origin:
+              description: Indique si la réponse peut être partagée avec la requête provenant d'une origine donnée.
+              schema:
+                type: string
+                enum:
+                  - '*'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Bad Request
+          headers:
+            RateLimit-Limit:
+              description: Header pour afficher la limite autorisée jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            RateLimit-Reset:
+              description: Header pour afficher le temps restant (en secondes) jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            RateLimit-Remaining:
+              description: Header pour afficher le nombre de requêtes disponibles jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            Access-Control-Allow-Origin:
+              description: Indique si la réponse peut être partagée avec la requête provenant d'une origine donnée.
+              schema:
+                type: string
+                enum:
+                  - '*'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      x-extension-metarisc-codegen-name: groupe_dossiers
+      x-extension-metarisc-codegen-operation: delete-groupe-dossiers
+    get:
+      tags:
+        - Groupes de Dossiers API
+      summary: Détails d'un groupe de dossiers
+      description: Récupération de l'ensemble des données d'un groupe de dossiers.
+      operationId: GetGroupeDossiersGroupeDossiers
+      security:
+        - IdMetariscFr:
+            - openid
+            - email
+            - profile
+      parameters:
+        - name: groupe_dossiers_id
+          in: path
+          required: true
+          description: Groupe Dossiers Id
+          schema:
+            type: string
+            maxLength: 255
+        - in: header
+          name: Metarisc-Org-Id
+          description: Identifiant de l'organisation Metarisc sur laquelle réaliser l'appel.
+          schema:
+            type: string
+            format: uuid
+            maxLength: 255
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GroupeDossiers'
+          headers:
+            RateLimit-Limit:
+              description: Header pour afficher la limite autorisée jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            RateLimit-Reset:
+              description: Header pour afficher le temps restant (en secondes) jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            RateLimit-Remaining:
+              description: Header pour afficher le nombre de requêtes disponibles jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            Access-Control-Allow-Origin:
+              schema:
+                type: string
+                enum:
+                  - '*'
+        '400':
+          description: Bad Request
+          headers:
+            RateLimit-Limit:
+              description: Header pour afficher la limite autorisée jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            RateLimit-Reset:
+              description: Header pour afficher le temps restant (en secondes) jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            RateLimit-Remaining:
+              description: Header pour afficher le nombre de requêtes disponibles jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            Access-Control-Allow-Origin:
+              description: Indique si la réponse peut être partagée avec la requête provenant d'une origine donnée.
+              schema:
+                type: string
+                enum:
+                  - '*'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthorized
+          headers:
+            RateLimit-Limit:
+              description: Header pour afficher la limite autorisée jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            RateLimit-Reset:
+              description: Header pour afficher le temps restant (en secondes) jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            RateLimit-Remaining:
+              description: Header pour afficher le nombre de requêtes disponibles jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            Access-Control-Allow-Origin:
+              description: Indique si la réponse peut être partagée avec la requête provenant d'une origine donnée.
+              schema:
+                type: string
+                enum:
+                  - '*'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Too Many Requests
+          headers:
+            Retry-After:
+              description: Indique combien de temps le client doit attendre avant de faire une nouvelle requête.
+              schema:
+                type: string
+                maxLength: 256
+            RateLimit-Limit:
+              description: Header pour afficher la limite autorisée jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            RateLimit-Reset:
+              description: Header pour afficher le temps restant (en secondes) jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            RateLimit-Remaining:
+              description: Header pour afficher le nombre de requêtes disponibles jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            Access-Control-Allow-Origin:
+              description: Indique si la réponse peut être partagée avec la requête provenant d'une origine donnée.
+              schema:
+                type: string
+                enum:
+                  - '*'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Bad Request
+          headers:
+            RateLimit-Limit:
+              description: Header pour afficher la limite autorisée jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            RateLimit-Reset:
+              description: Header pour afficher le temps restant (en secondes) jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            RateLimit-Remaining:
+              description: Header pour afficher le nombre de requêtes disponibles jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            Access-Control-Allow-Origin:
+              description: Indique si la réponse peut être partagée avec la requête provenant d'une origine donnée.
+              schema:
+                type: string
+                enum:
+                  - '*'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      x-extension-metarisc-codegen-name: groupe_dossiers
+      x-extension-metarisc-codegen-operation: get-groupe-dossiers
+      x-extension-metarisc-codegen-visibility: public
+    patch:
+      tags:
+        - Groupes de Dossiers API
+      summary: Mise à jour d'un groupe de dossiers
+      description: Mise à jour d'un groupe de dossiers.
+      operationId: PatchGroupeDossiersGroupeDossiers
+      security:
+        - IdMetariscFr:
+            - openid
+            - email
+            - profile
+      parameters:
+        - name: groupe_dossiers_id
+          in: path
+          required: true
+          description: Groupe Dossiers Id
+          schema:
+            type: string
+            maxLength: 255
+        - in: header
+          name: Metarisc-Org-Id
+          description: Identifiant de l'organisation Metarisc sur laquelle réaliser l'appel.
+          schema:
+            type: string
+            format: uuid
+            maxLength: 255
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              title: Groupe de Dossiers
+              description: Un groupe de dossiers permet de lier un ensemble de dossiers entre eux.
+              properties:
+                titre:
+                  description: Titre du groupe de dossiers.
+                  type: string
+                  maxLength: 256
+              additionalProperties: false
+              x-extension-metarisc-codegen-schema-src: '#/components/schemas/GroupeDossiers'
+              x-extension-metarisc-codegen-context: update
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GroupeDossiers'
+          headers:
+            RateLimit-Limit:
+              description: Header pour afficher la limite autorisée jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            RateLimit-Reset:
+              description: Header pour afficher le temps restant (en secondes) jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            RateLimit-Remaining:
+              description: Header pour afficher le nombre de requêtes disponibles jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            Access-Control-Allow-Origin:
+              schema:
+                type: string
+                enum:
+                  - '*'
+        '400':
+          description: Bad Request
+          headers:
+            RateLimit-Limit:
+              description: Header pour afficher la limite autorisée jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            RateLimit-Reset:
+              description: Header pour afficher le temps restant (en secondes) jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            RateLimit-Remaining:
+              description: Header pour afficher le nombre de requêtes disponibles jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            Access-Control-Allow-Origin:
+              description: Indique si la réponse peut être partagée avec la requête provenant d'une origine donnée.
+              schema:
+                type: string
+                enum:
+                  - '*'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthorized
+          headers:
+            RateLimit-Limit:
+              description: Header pour afficher la limite autorisée jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            RateLimit-Reset:
+              description: Header pour afficher le temps restant (en secondes) jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            RateLimit-Remaining:
+              description: Header pour afficher le nombre de requêtes disponibles jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            Access-Control-Allow-Origin:
+              description: Indique si la réponse peut être partagée avec la requête provenant d'une origine donnée.
+              schema:
+                type: string
+                enum:
+                  - '*'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Too Many Requests
+          headers:
+            Retry-After:
+              description: Indique combien de temps le client doit attendre avant de faire une nouvelle requête.
+              schema:
+                type: string
+                maxLength: 256
+            RateLimit-Limit:
+              description: Header pour afficher la limite autorisée jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            RateLimit-Reset:
+              description: Header pour afficher le temps restant (en secondes) jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            RateLimit-Remaining:
+              description: Header pour afficher le nombre de requêtes disponibles jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            Access-Control-Allow-Origin:
+              description: Indique si la réponse peut être partagée avec la requête provenant d'une origine donnée.
+              schema:
+                type: string
+                enum:
+                  - '*'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Bad Request
+          headers:
+            RateLimit-Limit:
+              description: Header pour afficher la limite autorisée jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            RateLimit-Reset:
+              description: Header pour afficher le temps restant (en secondes) jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            RateLimit-Remaining:
+              description: Header pour afficher le nombre de requêtes disponibles jusqu'à ce que le quota soit réinitialisé
+              schema:
+                type: integer
+                format: int32
+                minimum: 1
+                maximum: 50
+            Access-Control-Allow-Origin:
+              description: Indique si la réponse peut être partagée avec la requête provenant d'une origine donnée.
+              schema:
+                type: string
+                enum:
+                  - '*'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      x-extension-metarisc-codegen-name: groupe_dossiers
+      x-extension-metarisc-codegen-operation: patch-groupe-dossiers
+      x-extension-metarisc-codegen-visibility: public
   /healthcheck:
     get:
       tags:
@@ -54193,6 +55080,13 @@ paths:
                           format: uuid
                           maxLength: 36
                           minLength: 36
+                        groupe_dossiers_id:
+                          description: Identifiant du groupe de dossiers auquel appartient le dossier.
+                          type: string
+                          format: uuid
+                          maxLength: 36
+                          minLength: 36
+                          nullable: true
                       required:
                         - objet
                     - type: object
@@ -54323,6 +55217,13 @@ paths:
                           format: uuid
                           maxLength: 36
                           minLength: 36
+                        groupe_dossiers_id:
+                          description: Identifiant du groupe de dossiers auquel appartient le dossier.
+                          type: string
+                          format: uuid
+                          maxLength: 36
+                          minLength: 36
+                          nullable: true
                       required:
                         - objet
                     - type: object
@@ -54339,7 +55240,7 @@ paths:
                       required:
                         - type
               additionalProperties: {}
-              maxProperties: 16
+              maxProperties: 18
               x-extension-metarisc-codegen-schema-src: '#/components/schemas/Dossier'
               x-extension-metarisc-codegen-context: create
       responses:
@@ -65083,6 +65984,8 @@ tags:
     description: Utilisez l'API REST Feed pour accéder aux flux d'actualités et notifications sur Metarisc.
   - name: Geoservices API
     description: Utilisez l'API REST des Geoservices pour supprimer les géo-services sur Metarisc.
+  - name: Groupes de Dossiers API
+    description: Utilisez l'API REST des Groupes de Dossiers pour lister, créer, mettre à jour et supprimer les Groupes de Dossiers sur Metarisc.
   - name: Healthcheck API
     description: Utilisez l'API REST Healthcheck pour vérifier l'état de santé de l'application Metarisc.
   - name: Mains Courantes API
@@ -65149,6 +66052,7 @@ x-tagGroups:
       - Dossiers Affectations API
       - Dossiers Rattachements API
       - Enveloppes API
+      - Groupes de Dossiers API
       - Workflows API
   - name: ERP
     tags:
@@ -67855,6 +68759,13 @@ components:
           allOf:
             - $ref: '#/components/schemas/Enveloppe'
           nullable: true
+        groupe_dossiers_id:
+          description: Identifiant du groupe de dossiers auquel appartient le dossier.
+          type: string
+          format: uuid
+          maxLength: 36
+          minLength: 36
+          nullable: true
         workflows_actifs:
           description: Workflows actifs du dossier. Un workflow actif est un workflow qui est en cours de traitement.
           type: array
@@ -67942,6 +68853,7 @@ components:
         - est_archive
         - passages_en_commission
         - enveloppe
+        - groupe_dossiers_id
         - workflows_actifs
         - nb_messages_fil_rouge
         - nb_contacts
@@ -68352,6 +69264,11 @@ components:
           format: double
           minimum: 0
           maximum: 14
+          nullable: true
+        groupe_dossiers:
+          description: Groupe de dossiers associé à l'ERP.
+          allOf:
+            - $ref: '#/components/schemas/GroupeDossiers'
           nullable: true
       required:
         - id
@@ -68981,6 +69898,33 @@ components:
         - date_de_creation
         - auteur
       x-extension-metarisc-codegen-schema-src: '#/components/schemas/FilRougeMessage'
+      x-extension-metarisc-codegen-context: query
+    GroupeDossiers:
+      type: object
+      title: Groupe de Dossiers
+      description: Un groupe de dossiers permet de lier un ensemble de dossiers entre eux.
+      properties:
+        id:
+          description: Identifiant unique de l'objet.
+          type: string
+          format: uuid
+          maxLength: 36
+          minLength: 36
+        titre:
+          description: Titre du groupe de dossiers.
+          type: string
+          maxLength: 256
+        nb_dossiers:
+          description: Nombre de dossiers dans le groupe.
+          type: integer
+          format: int32
+          minimum: 0
+          maximum: 50
+      required:
+        - id
+        - titre
+        - nb_dossiers
+      x-extension-metarisc-codegen-schema-src: '#/components/schemas/GroupeDossiers'
       x-extension-metarisc-codegen-context: query
     Local:
       type: object
@@ -70003,6 +70947,10 @@ components:
             * enveloppe:edit:* : Modification de tous les champs d'une enveloppe.
             * enveloppe:delete : Suppression d'enveloppes.
             * enveloppe:view : Consultation d'enveloppes.
+            * groupe_dossiers:create : Création de groupes de dossiers.
+            * groupe_dossiers:edit:* : Modification de tous les champs d'un groupe de dossiers.
+            * groupe_dossiers:delete : Suppression de groupes de dossiers.
+            * groupe_dossiers:view : Consultation de groupes de dossiers.
             * evenement:create : Création d'événements.
             * evenement:edit:* : Modification de tous les champs d'un événement.
             * evenement:delete : Suppression d'événements.
@@ -70063,6 +71011,10 @@ components:
             - enveloppe:edit:*
             - enveloppe:delete
             - enveloppe:view
+            - groupe_dossiers:create
+            - groupe_dossiers:edit:*
+            - groupe_dossiers:delete
+            - groupe_dossiers:view
             - evenement:create
             - evenement:edit:*
             - evenement:delete
