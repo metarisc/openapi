@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  version: 1.0/main/16-12-2026.1
+  version: 1.0/main/17-12-2026.1
   title: Metarisc API
   description: API REST Metarisc. Consultez https://docs.metarisc.fr pour plus de détails.
   contact:
@@ -10078,7 +10078,7 @@ paths:
                         description: Durée en minutes du créneau de passage en commission.
                         type: integer
                         format: int32
-                        minimum: 5
+                        minimum: 1
                         maximum: 1440
                         nullable: true
                     required:
@@ -10550,7 +10550,7 @@ paths:
                   description: Durée en minutes du créneau de passage en commission.
                   type: integer
                   format: int32
-                  minimum: 5
+                  minimum: 1
                   maximum: 1440
                   nullable: true
               required:
@@ -45731,7 +45731,7 @@ paths:
                   description: Durée en minutes du créneau de passage en commission.
                   type: integer
                   format: int32
-                  minimum: 5
+                  minimum: 1
                   maximum: 1440
                 periodicite_accordee:
                   description: Périodicité accordée pour le suivi de l'ERP pendant la visite.
@@ -71263,7 +71263,7 @@ components:
           description: Durée en minutes du créneau de passage en commission.
           type: integer
           format: int32
-          minimum: 5
+          minimum: 1
           maximum: 1440
         periodicite_proposee:
           description: Périodicité proposée pour le suivi de l'ERP pendant la visite.
