@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  version: 1.0/main/17-12-2026.1
+  version: 1.0/main/18-12-2026.1
   title: Metarisc API
   description: API REST Metarisc. Consultez https://docs.metarisc.fr pour plus de détails.
   contact:
@@ -27331,12 +27331,14 @@ paths:
             enum:
               - cellule
               - erp
+              - manifestation_temporaire
             description: |-
               Genre de l'établissement.
 
               Valeurs possibles :
               * cellule : Cellule commerciale.
               * erp : ERP principal.
+              * manifestation_temporaire : Manifestation temporaire.
         - name: statut
           in: query
           x-extension-metarisc-param-multiple: true
@@ -29559,6 +29561,20 @@ paths:
                     required:
                       - texte
                       - type
+                genre:
+                  description: |-
+                    Genre de l'établissement.
+
+                    Valeurs possibles :
+                    * cellule : Cellule commerciale.
+                    * erp : ERP principal.
+                    * manifestation_temporaire : Manifestation temporaire.
+                  type: string
+                  enum:
+                    - cellule
+                    - erp
+                    - manifestation_temporaire
+                  nullable: true
                 resume_historique:
                   description: Résumé de l'historique de l'ERP.
                   type: string
@@ -34173,6 +34189,19 @@ paths:
                     required:
                       - texte
                       - type
+                genre:
+                  description: |-
+                    Genre de l'établissement.
+
+                    Valeurs possibles :
+                    * cellule : Cellule commerciale.
+                    * erp : ERP principal.
+                    * manifestation_temporaire : Manifestation temporaire.
+                  type: string
+                  enum:
+                    - cellule
+                    - erp
+                    - manifestation_temporaire
                 resume_historique:
                   description: Résumé de l'historique de l'ERP.
                   type: string
@@ -36302,6 +36331,19 @@ paths:
                     required:
                       - texte
                       - type
+                genre:
+                  description: |-
+                    Genre de l'établissement.
+
+                    Valeurs possibles :
+                    * cellule : Cellule commerciale.
+                    * erp : ERP principal.
+                    * manifestation_temporaire : Manifestation temporaire.
+                  type: string
+                  enum:
+                    - cellule
+                    - erp
+                    - manifestation_temporaire
                 resume_historique:
                   description: Résumé de l'historique de l'ERP.
                   type: string
@@ -59168,12 +59210,14 @@ paths:
                   enum:
                     - cellule
                     - erp
+                    - manifestation_temporaire
                   description: |-
                     Genre de l'établissement.
 
                     Valeurs possibles :
                     * cellule : Cellule commerciale.
                     * erp : ERP principal.
+                    * manifestation_temporaire : Manifestation temporaire.
                 statut:
                   oneOf:
                     - type: string
@@ -69904,10 +69948,12 @@ components:
             Valeurs possibles :
             * cellule : Cellule commerciale.
             * erp : ERP principal.
+            * manifestation_temporaire : Manifestation temporaire.
           type: string
           enum:
             - cellule
             - erp
+            - manifestation_temporaire
         organisation_id:
           description: 'Identifiant de l’organisation à laquelle appartient l''ERP. '
           type: string
