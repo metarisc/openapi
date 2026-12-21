@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  version: 1.0/main/21-12-2026.1
+  version: 1.0/feature/visite-erp/21-12-2026.1
   title: Metarisc API
   description: API REST Metarisc. Consultez https://docs.metarisc.fr pour plus de détails.
   contact:
@@ -27861,13 +27861,12 @@ paths:
               * defavorable : Défavorable.
         - name: a_visiter_en
           in: query
-          description: Filtre sur l'année pour laquelle les ERP doivent être visités.
+          description: Filtre sur l'année (AAAA) ou le mois et l'année (AAAA-MM) pour lesquels les ERP doivent être visités.
           schema:
             type: string
-            format: year
-            maxLength: 4
             minLength: 4
-            pattern: ^\d{4}$
+            maxLength: 7
+            pattern: ^\d{4}(-0[1-9]|-1[0-2])?$
         - name: site_geographique
           in: query
           description: Filtre sur un site géographique.
@@ -59762,10 +59761,9 @@ paths:
                     * defavorable : Défavorable.
                 a_visiter_en:
                   type: string
-                  format: year
-                  maxLength: 4
                   minLength: 4
-                  pattern: ^\d{4}$
+                  maxLength: 7
+                  pattern: ^\d{4}(-0[1-9]|-1[0-2])?$
                 site_geographique:
                   type: string
                   format: uuid
@@ -70527,13 +70525,12 @@ components:
           items:
             $ref: '#/components/schemas/ReferenceExterieure'
           maxItems: 25
-        a_visiter_en:
-          description: Année pour laquelle l'ERP doit être visité. Si le champ est null, l'ERP n'a pas de visite périodique prochaine prévue.
+        mois_annee_a_visiter:
+          description: Mois et année prévus pour la prochaine visite, au format AAAA-MM. Si le champ est null, l'ERP n'a pas de visite périodique prochaine prévue.
           type: string
-          format: year
-          maxLength: 4
-          minLength: 4
-          pattern: ^\d{4}$
+          minLength: 7
+          maxLength: 7
+          pattern: ^\d{4}-(0[1-9]|1[0-2])$
           nullable: true
         sites_geographiques:
           description: Sites géographiques contenant l'ERP.
@@ -70614,7 +70611,7 @@ components:
         - date_derniere_visite
         - notes_internes
         - references_exterieures
-        - a_visiter_en
+        - mois_annee_a_visiter
         - sites_geographiques
         - commission_de_securite
         - titulaires
