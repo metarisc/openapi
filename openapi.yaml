@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  version: 1.0/main/22-12-2026.1
+  version: 1.0/feature/date-convoc/22-12-2026.1
   title: Metarisc API
   description: API REST Metarisc. Consultez https://docs.metarisc.fr pour plus de détails.
   contact:
@@ -2448,6 +2448,12 @@ paths:
                   format: date-time
                   maxLength: 50
                   minLength: 20
+                date_envoi_convocations:
+                  description: Date d'envoi des convocations pour le passage en commission.
+                  type: string
+                  format: date
+                  maxLength: 10
+                  minLength: 10
                 type:
                   description: |-
                     Type du passage en commission.
@@ -72061,6 +72067,13 @@ components:
           format: date-time
           maxLength: 50
           minLength: 20
+        date_envoi_convocations:
+          description: Date d'envoi des convocations pour le passage en commission.
+          type: string
+          format: date
+          maxLength: 10
+          minLength: 10
+          nullable: true
         type:
           description: |-
             Type du passage en commission.
