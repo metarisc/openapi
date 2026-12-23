@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  version: 1.0/main/22-12-2026.1
+  version: 1.0/main/23-12-2026.1
   title: Metarisc API
   description: API REST Metarisc. Consultez https://docs.metarisc.fr pour plus de détails.
   contact:
@@ -11934,7 +11934,7 @@ paths:
                   - erp:cahier_des_charges_ssi
                   - erp:etude_suite_a_un_avis_differe
                   - erp:visite_periodique
-                  - erp:visite_reception
+                  - erp:visite_reception_de_travaux
                   - erp:visite_avant_ouverture
                   - erp:visite_controle
                   - erp:visite_inopinee
@@ -11967,7 +11967,7 @@ paths:
                   * erp:cahier_des_charges_ssi : Dossier de cahier des charges SSI.
                   * erp:etude_suite_a_un_avis_differe : Dossier d'étude suite à un avis différé.
                   * erp:visite_periodique : Dossier de visite périodique.
-                  * erp:visite_reception : Dossier de visite de réception.
+                  * erp:visite_reception_de_travaux : Dossier de visite de réception de travaux.
                   * erp:visite_avant_ouverture : Dossier de visite avant ouverture.
                   * erp:visite_controle : Dossier de visite de contrôle.
                   * erp:visite_inopinee : Dossier de visite inopinée.
@@ -12000,7 +12000,7 @@ paths:
                     - erp:cahier_des_charges_ssi
                     - erp:etude_suite_a_un_avis_differe
                     - erp:visite_periodique
-                    - erp:visite_reception
+                    - erp:visite_reception_de_travaux
                     - erp:visite_avant_ouverture
                     - erp:visite_controle
                     - erp:visite_inopinee
@@ -12033,7 +12033,7 @@ paths:
                     * erp:cahier_des_charges_ssi : Dossier de cahier des charges SSI.
                     * erp:etude_suite_a_un_avis_differe : Dossier d'étude suite à un avis différé.
                     * erp:visite_periodique : Dossier de visite périodique.
-                    * erp:visite_reception : Dossier de visite de réception.
+                    * erp:visite_reception_de_travaux : Dossier de visite de réception de travaux.
                     * erp:visite_avant_ouverture : Dossier de visite avant ouverture.
                     * erp:visite_controle : Dossier de visite de contrôle.
                     * erp:visite_inopinee : Dossier de visite inopinée.
@@ -12392,7 +12392,7 @@ paths:
                         * erp:cahier_des_charges_ssi : Dossier de cahier des charges SSI.
                         * erp:etude_suite_a_un_avis_differe : Dossier d'étude suite à un avis différé.
                         * erp:visite_periodique : Dossier de visite périodique.
-                        * erp:visite_reception : Dossier de visite de réception.
+                        * erp:visite_reception_de_travaux : Dossier de visite de réception de travaux.
                         * erp:visite_avant_ouverture : Dossier de visite avant ouverture.
                         * erp:visite_controle : Dossier de visite de contrôle.
                         * erp:visite_inopinee : Dossier de visite inopinée.
@@ -12423,7 +12423,7 @@ paths:
                         - erp:cahier_des_charges_ssi
                         - erp:etude_suite_a_un_avis_differe
                         - erp:visite_periodique
-                        - erp:visite_reception
+                        - erp:visite_reception_de_travaux
                         - erp:visite_avant_ouverture
                         - erp:visite_controle
                         - erp:visite_inopinee
@@ -14948,7 +14948,7 @@ paths:
                             * erp:cahier_des_charges_ssi : Dossier de cahier des charges SSI.
                             * erp:etude_suite_a_un_avis_differe : Dossier d'étude suite à un avis différé.
                             * erp:visite_periodique : Dossier de visite périodique.
-                            * erp:visite_reception : Dossier de visite de réception.
+                            * erp:visite_reception_de_travaux : Dossier de visite de réception de travaux.
                             * erp:visite_avant_ouverture : Dossier de visite avant ouverture.
                             * erp:visite_controle : Dossier de visite de contrôle.
                             * erp:visite_inopinee : Dossier de visite inopinée.
@@ -14979,7 +14979,7 @@ paths:
                             - erp:cahier_des_charges_ssi
                             - erp:etude_suite_a_un_avis_differe
                             - erp:visite_periodique
-                            - erp:visite_reception
+                            - erp:visite_reception_de_travaux
                             - erp:visite_avant_ouverture
                             - erp:visite_controle
                             - erp:visite_inopinee
@@ -31464,7 +31464,7 @@ paths:
                             * erp:cahier_des_charges_ssi : Dossier de cahier des charges SSI.
                             * erp:etude_suite_a_un_avis_differe : Dossier d'étude suite à un avis différé.
                             * erp:visite_periodique : Dossier de visite périodique.
-                            * erp:visite_reception : Dossier de visite de réception.
+                            * erp:visite_reception_de_travaux : Dossier de visite de réception de travaux.
                             * erp:visite_avant_ouverture : Dossier de visite avant ouverture.
                             * erp:visite_controle : Dossier de visite de contrôle.
                             * erp:visite_inopinee : Dossier de visite inopinée.
@@ -31495,7 +31495,7 @@ paths:
                             - erp:cahier_des_charges_ssi
                             - erp:etude_suite_a_un_avis_differe
                             - erp:visite_periodique
-                            - erp:visite_reception
+                            - erp:visite_reception_de_travaux
                             - erp:visite_avant_ouverture
                             - erp:visite_controle
                             - erp:visite_inopinee
@@ -31925,7 +31925,7 @@ paths:
                   - erp:cahier_des_charges_ssi
                   - erp:etude_suite_a_un_avis_differe
                   - erp:visite_periodique
-                  - erp:visite_reception
+                  - erp:visite_reception_de_travaux
                   - erp:visite_avant_ouverture
                   - erp:visite_controle
                   - erp:visite_inopinee
@@ -31958,7 +31958,7 @@ paths:
                   * erp:cahier_des_charges_ssi : Dossier de cahier des charges SSI.
                   * erp:etude_suite_a_un_avis_differe : Dossier d'étude suite à un avis différé.
                   * erp:visite_periodique : Dossier de visite périodique.
-                  * erp:visite_reception : Dossier de visite de réception.
+                  * erp:visite_reception_de_travaux : Dossier de visite de réception de travaux.
                   * erp:visite_avant_ouverture : Dossier de visite avant ouverture.
                   * erp:visite_controle : Dossier de visite de contrôle.
                   * erp:visite_inopinee : Dossier de visite inopinée.
@@ -31991,7 +31991,7 @@ paths:
                     - erp:cahier_des_charges_ssi
                     - erp:etude_suite_a_un_avis_differe
                     - erp:visite_periodique
-                    - erp:visite_reception
+                    - erp:visite_reception_de_travaux
                     - erp:visite_avant_ouverture
                     - erp:visite_controle
                     - erp:visite_inopinee
@@ -32024,7 +32024,7 @@ paths:
                     * erp:cahier_des_charges_ssi : Dossier de cahier des charges SSI.
                     * erp:etude_suite_a_un_avis_differe : Dossier d'étude suite à un avis différé.
                     * erp:visite_periodique : Dossier de visite périodique.
-                    * erp:visite_reception : Dossier de visite de réception.
+                    * erp:visite_reception_de_travaux : Dossier de visite de réception de travaux.
                     * erp:visite_avant_ouverture : Dossier de visite avant ouverture.
                     * erp:visite_controle : Dossier de visite de contrôle.
                     * erp:visite_inopinee : Dossier de visite inopinée.
@@ -32381,7 +32381,7 @@ paths:
                             * erp:cahier_des_charges_ssi : Dossier de cahier des charges SSI.
                             * erp:etude_suite_a_un_avis_differe : Dossier d'étude suite à un avis différé.
                             * erp:visite_periodique : Dossier de visite périodique.
-                            * erp:visite_reception : Dossier de visite de réception.
+                            * erp:visite_reception_de_travaux : Dossier de visite de réception de travaux.
                             * erp:visite_avant_ouverture : Dossier de visite avant ouverture.
                             * erp:visite_controle : Dossier de visite de contrôle.
                             * erp:visite_inopinee : Dossier de visite inopinée.
@@ -32412,7 +32412,7 @@ paths:
                             - erp:cahier_des_charges_ssi
                             - erp:etude_suite_a_un_avis_differe
                             - erp:visite_periodique
-                            - erp:visite_reception
+                            - erp:visite_reception_de_travaux
                             - erp:visite_avant_ouverture
                             - erp:visite_controle
                             - erp:visite_inopinee
@@ -56215,7 +56215,7 @@ paths:
                             * erp:cahier_des_charges_ssi : Dossier de cahier des charges SSI.
                             * erp:etude_suite_a_un_avis_differe : Dossier d'étude suite à un avis différé.
                             * erp:visite_periodique : Dossier de visite périodique.
-                            * erp:visite_reception : Dossier de visite de réception.
+                            * erp:visite_reception_de_travaux : Dossier de visite de réception de travaux.
                             * erp:visite_avant_ouverture : Dossier de visite avant ouverture.
                             * erp:visite_controle : Dossier de visite de contrôle.
                             * erp:visite_inopinee : Dossier de visite inopinée.
@@ -56246,7 +56246,7 @@ paths:
                             - erp:cahier_des_charges_ssi
                             - erp:etude_suite_a_un_avis_differe
                             - erp:visite_periodique
-                            - erp:visite_reception
+                            - erp:visite_reception_de_travaux
                             - erp:visite_avant_ouverture
                             - erp:visite_controle
                             - erp:visite_inopinee
@@ -70250,7 +70250,7 @@ components:
                 * erp:cahier_des_charges_ssi : Dossier de cahier des charges SSI.
                 * erp:etude_suite_a_un_avis_differe : Dossier d'étude suite à un avis différé.
                 * erp:visite_periodique : Dossier de visite périodique.
-                * erp:visite_reception : Dossier de visite de réception.
+                * erp:visite_reception_de_travaux : Dossier de visite de réception de travaux.
                 * erp:visite_avant_ouverture : Dossier de visite avant ouverture.
                 * erp:visite_controle : Dossier de visite de contrôle.
                 * erp:visite_inopinee : Dossier de visite inopinée.
@@ -70281,7 +70281,7 @@ components:
                 - erp:cahier_des_charges_ssi
                 - erp:etude_suite_a_un_avis_differe
                 - erp:visite_periodique
-                - erp:visite_reception
+                - erp:visite_reception_de_travaux
                 - erp:visite_avant_ouverture
                 - erp:visite_controle
                 - erp:visite_inopinee
