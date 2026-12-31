@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  version: 1.0/main/23-12-2026.1
+  version: 1.0/main/31-12-2026.1
   title: Metarisc API
   description: API REST Metarisc. Consultez https://docs.metarisc.fr pour plus de détails.
   contact:
@@ -19715,7 +19715,7 @@ paths:
                                 description: L'étage du local
                                 type: integer
                                 format: int32
-                                minimum: 0
+                                minimum: -999999
                                 maximum: 999999
                                 nullable: true
                               type_de_risque:
@@ -21736,7 +21736,7 @@ paths:
                                 description: L'étage du local
                                 type: integer
                                 format: int32
-                                minimum: 0
+                                minimum: -999999
                                 maximum: 999999
                                 nullable: true
                               type_de_risque:
@@ -29594,7 +29594,7 @@ paths:
                                             description: L'étage du local
                                             type: integer
                                             format: int32
-                                            minimum: 0
+                                            minimum: -999999
                                             maximum: 999999
                                             nullable: true
                                           type_de_risque:
@@ -34234,7 +34234,7 @@ paths:
                                             description: L'étage du local
                                             type: integer
                                             format: int32
-                                            minimum: 0
+                                            minimum: -999999
                                             maximum: 999999
                                             nullable: true
                                           type_de_risque:
@@ -36376,7 +36376,7 @@ paths:
                                             description: L'étage du local
                                             type: integer
                                             format: int32
-                                            minimum: 0
+                                            minimum: -999999
                                             maximum: 999999
                                             nullable: true
                                           type_de_risque:
@@ -71276,7 +71276,7 @@ components:
           description: L'étage du local
           type: integer
           format: int32
-          minimum: 0
+          minimum: -999999
           maximum: 999999
           nullable: true
         type_de_risque:
