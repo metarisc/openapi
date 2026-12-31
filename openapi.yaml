@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  version: 1.0/main/31-12-2026.1
+  version: 1.0/feature/grade-utilisateur/31-12-2026.1
   title: Metarisc API
   description: API REST Metarisc. Consultez https://docs.metarisc.fr pour plus de détails.
   contact:
@@ -65316,6 +65316,11 @@ paths:
                       * preventionniste : Préventionniste.
                       * secretariat_commission_securite : Secrétariat commission de sécurité.
                       * secretariat : Secrétariat.
+                grade:
+                  description: Grade de l'utilisateur.
+                  type: string
+                  maxLength: 256
+                  nullable: true
               additionalProperties: false
               x-extension-metarisc-codegen-schema-src: '#/components/schemas/Utilisateur'
               x-extension-metarisc-codegen-context: update
@@ -66227,6 +66232,11 @@ paths:
                       * preventionniste : Préventionniste.
                       * secretariat_commission_securite : Secrétariat commission de sécurité.
                       * secretariat : Secrétariat.
+                grade:
+                  description: Grade de l'utilisateur.
+                  type: string
+                  maxLength: 256
+                  nullable: true
               additionalProperties: false
               x-extension-metarisc-codegen-schema-src: '#/components/schemas/Utilisateur'
               x-extension-metarisc-codegen-context: update
@@ -71235,6 +71245,26 @@ components:
         - auteur
       x-extension-metarisc-codegen-schema-src: '#/components/schemas/FilRougeMessage'
       x-extension-metarisc-codegen-context: query
+    Grade:
+      type: object
+      title: Objet Grade
+      properties:
+        id:
+          description: Identifiant unique de l'objet.
+          type: string
+          format: uuid
+          maxLength: 36
+          minLength: 36
+        grade:
+          description: Grade de l'utilisateur.
+          type: string
+          maxLength: 256
+          nullable: true
+      required:
+        - id
+        - grade
+      x-extension-metarisc-codegen-schema-src: '#/components/schemas/Grade'
+      x-extension-metarisc-codegen-context: query
     GroupeDossiers:
       type: object
       title: Groupe de Dossiers
@@ -73431,6 +73461,11 @@ components:
               * secretariat_commission_securite : Secrétariat commission de sécurité.
               * secretariat : Secrétariat.
           nullable: true
+        grade:
+          description: Grade de l'utilisateur.
+          type: string
+          maxLength: 256
+          nullable: true
       required:
         - id
         - first_name
@@ -73443,6 +73478,7 @@ components:
         - fonction
         - avatar_url
         - roles
+        - grade
       x-extension-metarisc-codegen-schema-src: '#/components/schemas/Utilisateur'
       x-extension-metarisc-codegen-context: query
     WorkflowStepWorflowData:
